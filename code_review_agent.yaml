@@ -1,0 +1,48 @@
+# AI Code Review Agent configuration.
+# Copy this file to your repository root and tune it for your team.
+project_name: "my-project"
+fail_on_severity: "high"
+max_file_bytes: 200000
+max_diff_chars_for_llm: 60000
+include_globs:
+  - "**/*.py"
+  - "**/*.js"
+  - "**/*.jsx"
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.go"
+  - "**/*.java"
+  - "**/*.rb"
+  - "**/*.php"
+  - "**/*.rs"
+  - "**/*.md"
+exclude_globs:
+  - ".git/**"
+  - ".venv/**"
+  - "node_modules/**"
+  - "dist/**"
+  - "build/**"
+  - "coverage/**"
+  - "**/*.min.js"
+  - "**/vendor/**"
+conventions:
+  line_length: 120
+  require_tests_for_changed_code: true
+  test_file_patterns:
+    python: ["tests/test_{stem}.py", "test_{stem}.py"]
+    javascript: ["{stem}.test.js", "{stem}.spec.js", "tests/{stem}.test.js"]
+    typescript: ["{stem}.test.ts", "{stem}.spec.ts", "tests/{stem}.test.ts"]
+  forbidden_patterns:
+    - id: "debug-print"
+      pattern: "console\\.log\\(|print\\("
+      severity: "low"
+      message: "Debug output found. Remove it or replace with project logger."
+    - id: "skip-test"
+      pattern: "pytest\\.mark\\.skip|it\\.skip\\(|describe\\.skip\\("
+      severity: "medium"
+      message: "Skipped test found. Make sure it is intentional and documented."
+llm:
+  provider: "openai"
+  model: "gpt-5.5-mini"
+  enabled_by_default: false
+  temperature: 0
